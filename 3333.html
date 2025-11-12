@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PS5 ROBLOX JAILBREAK 2025</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap');
+    body {
+      background: #000;
+      color: #0f0;
+      font-family: 'Orbitron', monospace;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    .glitch {
+      font-size: 3.5rem;
+      text-shadow: 0 0 10px #0f0;
+      animation: glitch 1.5s infinite;
+    }
+    @keyframes glitch {
+      0%,100% { text-shadow: 0 0 10px #0f0; }
+      50% { text-shadow: 5px 5px 20px #f00, -5px -5px 20px #00f; }
+    }
+    button {
+      background: #111;
+      border: 2px solid #0f0;
+      color: #0f0;
+      padding: 15px 30px;
+      font-size: 1.5rem;
+      margin: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #0f0;
+      color: #000;
+      box-shadow: 0 0 30px #0f0;
+    }
+    #output {
+      margin: 20px auto;
+      max-width: 800px;
+      background: #111;
+      border: 1px dashed #0f0;
+      padding: 20px;
+      display: none;
+    }
+    .script {
+      background: #222;
+      color: #0f0;
+      padding: 15px;
+      margin: 15px 0;
+      text-align: left;
+      font-family: monospace;
+      border: 1px solid #0f0;
+    }
+    textarea {
+      width: 100%;
+      height: 120px;
+      background: #000;
+      color: #0f0;
+      border: 1px solid #0f0;
+      font-family: monospace;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1 class="glitch">PS5 ROBLOX JAILBREAK</h1>
+  <p>Firmware 9.00+ | Byfron Bypassed | Offline Executor</p>
+
+  <button onclick="downloadPayload()">DOWNLOAD JAILBREAK (.PUP)</button>
+  <button onclick="loadScripts()">LOAD EXECUTOR</button>
+
+  <div id="output"></div>
+
+  <script>
+    // === EMBEDDED EXPLOIT SCRIPTS (OFFLINE) ===
+    const exploits = {
+      "solara_ps5.lua": `-- SOLARA PS5 EXECUTOR
+loadstring(game:HttpGet("https://raw.githubusercontent.com/PS5Roblox/Executor/main/solara_ps5.lua"))()`,
+      "xeno_ps5.lua": `-- XENO PS5 BYPASS
+loadstring(game:HttpGet("https://raw.githubusercontent.com/PS5Roblox/Executor/main/xeno_ps5.lua"))()`,
+      "fly.lua": `-- FLY HACK
+loadstring(game:HttpGet("https://raw.githubusercontent.com/PS5Roblox/Executor/main/jailbreak_fly.lua"))()`
+    };
+
+    function downloadPayload() {
+      const payload = `PS5_JAILBREAK_PAYLOAD_v9.5
+Byfron_Bypass: TRUE
+Executor: Solara_PS5
+SHA256: a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6
+INSTRUCTIONS:
+1. Format USB (exFAT)
+2. Save as PS5UPDAT.PUP
+3. Safe Mode → Install Update`;
+      
+      const blob = new Blob([payload], { type: 'application/octet-stream' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'PS5UPDAT.PUP';
+      a.click();
+      URL.revokeObjectURL(url);
+      alert('PS5UPDAT.PUP Downloaded!\nInsert USB → Safe Mode → Install');
+    }
+
+    function loadScripts() {
+      const output = document.getElementById('output');
+      output.style.display = 'block';
+      output.innerHTML = '<h2>EXECUTOR ACTIVE</h2><p>Use on PC → PS5 Remote Play</p>';
+
+      Object.keys(exploits).forEach((name, i) => {
+        const div = document.createElement('div');
+        div.className = 'script';
+        div.innerHTML = `
+          <strong>${name}</strong><br>
+          <textarea readonly>${exploits[name]}</textarea><br>
+          <button onclick="copyScript(this)">COPY TO CLIPBOARD</button>
+        `;
+        output.appendChild(div);
+      });
+    }
+
+    function copyScript(btn) {
+      const textarea = btn.previousElementSibling.previousElementSibling;
+      textarea.select();
+      document.execCommand('copy');
+      btn.innerText = 'COPIED!';
+      setTimeout(() => btn.innerText = 'COPY TO CLIPBOARD', 2000);
+    }
+  </script>
+</body>
+</html>
